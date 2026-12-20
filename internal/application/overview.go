@@ -6,7 +6,6 @@ import "buyer-portal/internal/domain"
 type OrderRepository interface {
 	GetOrder() (domain.Order, error)
 }
-
 type Stage int
 
 const (
@@ -14,7 +13,6 @@ const (
 	Matching
 	OfferReady
 )
-
 func ParseStage(value string) Stage {
 	switch value {
 	case "0":
@@ -25,7 +23,6 @@ func ParseStage(value string) Stage {
 		return Matching
 	}
 }
-
 type Overview struct {
 	Order            domain.Order
 	Stage            Stage
@@ -40,7 +37,6 @@ type Service struct {
 
 func New(orders OrderRepository) *Service { return &Service{orders: orders} }
 
-// Overview projects the demo order into the selected processing stage.
 func (s *Service) Overview(stage Stage) (Overview, error) {
 	order, err := s.orders.GetOrder()
 	if err != nil {
