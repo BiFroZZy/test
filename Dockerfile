@@ -3,7 +3,7 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -o /buyer-portal .
+RUN CGO_ENABLED=0 go build -o /buyer-portal ./cmd/app
 
 FROM alpine:3.22
 WORKDIR /app
