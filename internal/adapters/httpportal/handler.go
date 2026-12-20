@@ -13,7 +13,6 @@ import (
 )
 
 type step struct{ Title, Detail, State string }
-
 type page struct {
 	Order                           domain.Order
 	Stage                           int
