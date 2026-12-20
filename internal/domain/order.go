@@ -38,7 +38,6 @@ type Summary struct {
 	TotalKopecks int64
 }
 
-// Summarize excludes lines without a supplier price.
 func Summarize(items []Item) Summary {
 	var result Summary
 	for _, item := range items {
