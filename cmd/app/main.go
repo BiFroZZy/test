@@ -24,4 +24,5 @@ func main() {
 	}
 	addr := "0.0.0.0:" + cfg.SERVER_PORT
 	server.Logger.Fatal(server.Start(addr))
+	logger.Info().Msg("App started")
 }
