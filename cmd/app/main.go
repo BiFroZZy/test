@@ -1,26 +1,26 @@
 package main
 
 import (
-	"log"
-	"os"
-
 	"buyer-portal/data"
 	"buyer-portal/internal/adapters/httpportal"
 	"buyer-portal/internal/adapters/jsonorder"
 	"buyer-portal/internal/application"
+	"buyer-portal/internal/configs"
+	"buyer-portal/internal/logger"
 	"buyer-portal/web"
 )
 
 func main() {
-	repository := jsonorder.New(data.Files)
+	repository:= jsonorder.New(data.Files)
 	service := application.New(repository)
+	logger:= logger.Logger()
+	cfg, err := configs.Load()
+	if err!= nil{
+		logger.Err(err).Msg("Error occured while loading configs")
+	}
 	server, err := httpportal.New(service, web.Files)
 	if err != nil {
-		log.Fatal(err)
+		logger.Err(err).Msg("Error occured while starting server")
 	}
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8080"
-	}
-	server.Logger.Fatal(server.Start(":" + port))
+	server.Logger.Fatal(server.Start(":" + cfg.SERVER_PORT))
 }
