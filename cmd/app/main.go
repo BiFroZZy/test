@@ -11,17 +11,20 @@ import (
 )
 
 func main() {
-	repository:= jsonorder.New(data.Files)
-	service := application.New(repository)
-	logger:= logger.Logger()
+	log := logger.Logger()
 	cfg, err := configs.Load()
-	if err!= nil{
-		logger.Err(err).Msg("Error occured while loading configs")
+	if err != nil {
+		log.Fatal().Err(err).Msg("Failed to load configuration")
 	}
+
+	repository := jsonorder.New(data.Files)
+	service := application.New(repository)
 	server, err := httpportal.New(service, web.Files)
 	if err != nil {
-		logger.Err(err).Msg("Error occured while starting server")
+		log.Fatal().Err(err).Msg("Failed to initialize HTTP server")
 	}
-	addr := "0.0.0.0:" + cfg.SERVER_PORT
-	server.Logger.Fatal(server.Start(addr))
+
+	if err := server.Start("0.0.0.0:" + cfg.ListenPort()); err != nil {
+		log.Fatal().Err(err).Msg("HTTP server stopped")
+	}
 }

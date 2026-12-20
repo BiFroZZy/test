@@ -2,3 +2,6 @@
 *.exe
 *.test
 dist
+.env
+.env.*
+!.env.example
