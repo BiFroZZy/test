@@ -1,0 +1,38 @@
+name: test-for-work
+on:
+  push:
+    branches: [main]
+  pull: 
+    branches: [main]
+
+job:
+  work:
+    runs-on: unubt-latest
+    defaults:
+      run:
+        working-directory: ./
+    steps:
+      - name: Checking code...
+        uses: actions/checkout@v4
+
+      - name: Setting up Golang...
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+          cache: true
+
+      - name: Downloading dependencies...
+        run: go mod download 
+
+      - name: Linter
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.14.0 
+      - name: gosec
+        run: go run github.com/securego/gosec/v2/cmd/gosec@latest ./...
+
+      - name: Running tests...
+        run: go test -v ./...
+        
+      - name: Build
+        run: go build -v ./... 
