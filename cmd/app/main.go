@@ -22,5 +22,6 @@ func main() {
 	if err != nil {
 		logger.Err(err).Msg("Error occured while starting server")
 	}
-	server.Logger.Fatal(server.Start(":" + cfg.SERVER_PORT))
+	addr := "0.0.0.0:" + cfg.SERVER_PORT
+	server.Logger.Fatal(server.StartTLS(addr, "cert.pem", "key.pem"))
 }
