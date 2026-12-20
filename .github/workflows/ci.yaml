@@ -1,9 +1,9 @@
 name: test-for-work
 on:
+  pull_request:
+    branches: [ main ]
   push:
-    branches: [main]
-  pull: 
-    branches: [main]
+    branches: [ main ]
 
 job:
   work:
@@ -33,6 +33,6 @@ job:
 
       - name: Running tests...
         run: go test -v ./...
-        
+
       - name: Build
         run: go build -v ./... 
